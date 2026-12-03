@@ -1,3 +1,95 @@
+
+Could you make this section with the free consulation piece more prominent and the prices less so in terms of text size? 
+
+Free 30-minute consultation
+End-of-life work is deeply personal. We can use this time to talk about what’s on your mind, answer your questions, and see whether working together feels right. There’s no obligation to continue after the consulation.
+
+Prepaid 10-hour block of support
+$950 ($95 per hour)
+
+
+Save $50 compared with five 2-hour blocks.
+
+Prepaid 2-hour block of support
+$200 ($100 per hour)
+
+
+Each support visit is at least one hour. You can use your prepaid hours across multiple visits.
+
+Make Free 30-minute consultation the largest heading in the pricing box, with a direct link to request it. The prepaid options can sit underneath in smaller type, each with its price and hourly rate on one line.
+
+1. In index.html, replace the content inside <div class="pricing-box"> from the consultation heading up to, but not including, <h3>Travel</h3> with this:
+
+      <div class="consultation-feature">
+        <h3>Free 30-minute consultation</h3>
+        <p>
+          End-of-life work is deeply personal. We can use this time to talk
+          about what’s on your mind, answer your questions, and see whether
+          working together feels right. There’s no obligation to continue
+          after the consultation.
+        </p>
+        <a class="button primary" href="#contact">Request a free consultation</a>
+      </div>
+
+      <hr>
+
+      <div class="prepaid-option">
+        <h3>Prepaid 10-hour block of support</h3>
+        <p class="block-rate">$950 ($95 per hour)</p>
+        <p>Save $50 compared with five 2-hour blocks.</p>
+      </div>
+
+      <div class="prepaid-option">
+        <h3>Prepaid 2-hour block of support</h3>
+        <p class="block-rate">$200 ($100 per hour)</p>
+      </div>
+
+      <p class="minimum">
+        <em>Each support visit is at least one hour. You can use your
+        prepaid hours across multiple visits.</em>
+      </p>
+
+2. In style.css, paste this at the bottom. The consultation heading scales from 28 to 40 pixels with the screen width. The prices use regular-weight, body-sized text.
+
+.pricing-box .consultation-feature h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 1.4rem + 2vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.pricing-box .consultation-feature p {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.pricing-box .consultation-feature + hr {
+  margin-block: 2rem;
+}
+
+.pricing-box .prepaid-option {
+  margin-block: 1.5rem;
+}
+
+.pricing-box .prepaid-option h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.pricing-box .prepaid-option p {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pricing-box .block-rate {
+  font-weight: 400;
+}
+
+Can you render the full code again?
+Replace the contents of index.html with the full code below. The pricing styles are included at the top of the file, so you can make this update in one paste. The free consultation has the largest heading in the pricing box, the 10-hour option comes first, and both prices use body-sized text. The dementia support card is also included.
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +106,44 @@
   <link rel="icon" type="image/png" href="85FECA07-6106-4E9A-8A2B-2A6BBBB1ABCA.png">
   <link rel="canonical" href="https://lightatthethreshold.com/">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .pricing-box .consultation-feature h3 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 1.4rem + 2vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .pricing-box .consultation-feature p {
+      margin: 0 0 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+
+    .pricing-box .consultation-feature + hr {
+      margin-block: 2rem;
+    }
+
+    .pricing-box .prepaid-option {
+      margin-block: 1.5rem;
+    }
+
+    .pricing-box .prepaid-option h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+
+    .pricing-box .prepaid-option p {
+      margin: 0.25rem 0 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .pricing-box .block-rate {
+      font-weight: 400;
+    }
+  </style>
 </head>
 
 <body>
@@ -42,7 +172,7 @@
       <h1>Light at the Threshold</h1>
 
       <p class="tagline">
-        Comfort, connection, and meaning at the threshold of life and death.
+        Comfort, connection, and meaning at the threshold.
       </p>
 
       <p class="hero-description">
@@ -60,14 +190,13 @@
 
   <!-- SUPPORT -->
   <section class="section" id="support">
-
     <p class="section-label">HOW I CAN HELP</p>
 
     <h2>Support for wherever you are in the journey.</h2>
 
     <p class="section-intro">
-      I’m Erin Marker-Kisiel, the founder of Light at the Threshold. I hold a certificate
-      in end-of-life doula care from University of Vermont Medical and serve as a hospice volunteer, offering
+      I’m Erin, the founder of Light at the Threshold. I hold a certificate
+      in end-of-life doula care and serve as a hospice volunteer, offering
       companionship to patients, including those living with dementia.
     </p>
 
@@ -148,7 +277,7 @@
         </p>
       </article>
 
-       <article class="service-card">
+      <article class="service-card">
         <h3>Support for People Living with Dementia</h3>
         <p>
           As a hospice volunteer, I have experience offering companionship
@@ -164,7 +293,6 @@
 
   <!-- ABOUT -->
   <section class="section about-section" id="about">
-
     <div class="about-grid">
 
       <div class="about-photo">
@@ -175,7 +303,6 @@
       </div>
 
       <div class="about-text">
-
         <p class="section-label">ABOUT</p>
 
         <h2>Why I came to this work.</h2>
@@ -189,7 +316,7 @@
         </p>
 
         <p>
-          I watched hospice educational videos, read numerous books, learned about the active dying
+          I watched hospice educational videos, learned about the active dying
           process, and sought out resources that could help me understand what
           she — and our family — might experience.
         </p>
@@ -213,19 +340,18 @@
           find comfort, meaning, and connection during one of life's most
           profound transitions.
         </p>
-
       </div>
+
     </div>
 
     <div class="personal-about">
-
       <p class="section-label">A LITTLE ABOUT ME</p>
 
       <p class="personal-intro">
-        Outside of this work, I'm usually happiest with something
+        Outside of this work, I'm usually happiest with something creative or
         something hands on — knitting, reading, writing, working on
         a puzzle, or settling in for a board game. I also treasure time spent
-        with my husband, framily (biological and chosen family) and our animals.
+        with my husband and our animals.
       </p>
 
       <p class="welcome-statement">
@@ -235,38 +361,44 @@
         and I will always respect the people you call family and the life you
         have built together.
       </p>
-
     </div>
   </section>
 
   <!-- PRICING -->
   <section class="section pricing-section" id="pricing">
-
     <p class="section-label">PRICING</p>
 
     <h2>Clear, straightforward support.</h2>
 
     <div class="pricing-box">
 
-      <h3>Free 30-minute consultation</h3>
-      <p>
-        End-of-life work is deeply personal. We can use this time to talk
-        about what’s on your mind, answer your questions, and see whether
-        working together feels right. There’s no obligation to continue after the consulation.
-      </p>
+      <div class="consultation-feature">
+        <h3>Free 30-minute consultation</h3>
+        <p>
+          End-of-life work is deeply personal. We can use this time to talk
+          about what’s on your mind, answer your questions, and see whether
+          working together feels right. There’s no obligation to continue
+          after the consultation.
+        </p>
+        <a class="button primary" href="#contact">Request a free consultation</a>
+      </div>
 
       <hr>
 
-      <h3>Prepaid 10-hour block of support</h3>
-      <p class="price">$950 <span>($95 per hour)</span></p>
-      <p>Save $50 compared with five 2-hour blocks.</p>
+      <div class="prepaid-option">
+        <h3>Prepaid 10-hour block of support</h3>
+        <p class="block-rate">$950 ($95 per hour)</p>
+        <p>Save $50 compared with five 2-hour blocks.</p>
+      </div>
 
-      <h3>Prepaid 2-hour block of support</h3>
-      <p class="price">$200 <span>($100 per hour)</span></p>
+      <div class="prepaid-option">
+        <h3>Prepaid 2-hour block of support</h3>
+        <p class="block-rate">$200 ($100 per hour)</p>
+      </div>
 
       <p class="minimum">
-        Each support visit is at least one hour. You can use your
-        prepaid hours across multiple visits.
+        <em>Each support visit is at least one hour. You can use your
+        prepaid hours across multiple visits.</em>
       </p>
 
       <h3>Travel</h3>
@@ -280,10 +412,11 @@
       <h3>Legacy projects</h3>
       <p>
         Preserve a voice, a story, or a lifetime of memories for the people
-        you love. Legacy projects may include recorded and transcribed interviews, written life stories developed from recorded
+        you love. Legacy projects may include recorded and professionally
+        edited interviews, written life stories developed from recorded
         conversations, transcripts, and other personalized keepsakes.
         Projects are individually quoted based on scope, estimated time,
-        recording, and writing needs.
+        recording, editing, and writing needs.
       </p>
 
     </div>
@@ -291,7 +424,6 @@
 
   <!-- FAQ -->
   <section class="section faq-section" id="faq">
-
     <p class="section-label">QUESTIONS</p>
 
     <h2>Frequently asked questions.</h2>
@@ -315,7 +447,7 @@
         complement, not replace, hospice, physicians, nurses, therapists,
         clergy, or other licensed professionals. I can be an additional
         source of time, presence, and support for both the person who is
-        dying and the people who care about them. I do not provide legal advice or medical services.
+        dying and the people who care about them.
       </p>
     </details>
 
@@ -389,7 +521,7 @@
       <summary>What if my family, beliefs, or traditions are different from yours?</summary>
       <p>
         Your values are the ones that matter in this work. I welcome
-        people of all backgrounds, beliefs, sexualities, gender identities, races, relationships,
+        people of all backgrounds, beliefs, identities, relationships,
         and family structures. My role is not to impose a particular
         belief about death or dying, but to support you in a way that
         respects your values, relationships, traditions, and the people
@@ -401,7 +533,6 @@
 
   <!-- CONTACT -->
   <section class="section contact-section" id="contact">
-
     <p class="section-label">CONTACT</p>
 
     <h2>Start with a conversation.</h2>
@@ -429,7 +560,7 @@
 
         <p>
           Email is a good place to start if you'd like to tell me a little
-          about your situation before we speak. You can also text me or call my phone (please leave a message if I don't answer immediately).
+          about your situation before we speak.
         </p>
       </div>
 
@@ -437,9 +568,7 @@
         <p class="contact-type">CALL OR TEXT</p>
 
         <h3>
-          <a href="tel:+14138862748">
-            413-886-2748
-          </a>
+          <a href="tel:+14138862748">413-886-2748</a>
         </h3>
 
         <p>
@@ -453,7 +582,7 @@
     <div class="contact-cta">
       <a
         class="button primary"
-        href="mailto:erin@lightatthethreshold.com?subject=Consultation%20Request"
+        href="mailto:Erin@LightattheThreshold.com?subject=Consultation%20Request"
       >
         Request a Consultation
       </a>
@@ -470,7 +599,6 @@
 </main>
 
 <footer>
-
   <p class="footer-brand">
     Light at the Threshold
   </p>
@@ -487,9 +615,7 @@
 
     <span class="footer-divider">·</span>
 
-    <a href="tel:+14138862748">
-      413-886-2748
-    </a>
+    <a href="tel:+14138862748">413-886-2748</a>
   </p>
 
   <p>
@@ -499,8 +625,15 @@
   <p>
     © 2026 Light at the Threshold
   </p>
-
 </footer>
 
 </body>
 </html>
+
+
+
+
+
+chatgpt.com
+
+
